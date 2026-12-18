@@ -2,7 +2,7 @@ import numpy as np
 from sklearn.datasets import make_regression
 from sklearn.linear_model import LinearRegression as SkLinearRegression
 
-from linear_model.linear_regression import SimpleLinearRegression, MultipleLinearRegression
+from scratchml.linear_model.linear_regression import SimpleLinearRegression, MultipleLinearRegression
 
 
 # ---------- MultipleLinearRegression ----------

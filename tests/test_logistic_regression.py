@@ -2,10 +2,10 @@ import numpy as np
 import pytest
 from sklearn.datasets import make_blobs
 from sklearn.linear_model import Perceptron as SkPerceptron
-from linear_model.logistic_regression import Perceptron, step, sigmoid
+from scratchml.linear_model.logistic_regression import Perceptron, step, sigmoid
 from sklearn.datasets import make_classification
 from sklearn.linear_model import LogisticRegression as SkLogReg
-from linear_model.logistic_regression import LogisticRegressionSGD
+from scratchml.linear_model.logistic_regression import LogisticRegressionSGD
 
 @pytest.fixture
 def clf_data():

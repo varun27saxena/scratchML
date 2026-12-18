@@ -3,7 +3,7 @@ import pytest
 from sklearn.datasets import make_regression
 from sklearn.linear_model import LinearRegression, Ridge as SkRidge
 
-from linear_model.ridge_regularization import RidgeOLS,RidgeSGD
+from scratchml.linear_model.ridge_regularization import RidgeOLS,RidgeSGD
 
 
 @pytest.fixture

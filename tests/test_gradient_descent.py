@@ -3,7 +3,7 @@ import pytest
 from sklearn.datasets import make_regression
 from sklearn.linear_model import LinearRegression as SkLinearRegression
 
-from linear_model.gradient_descent import BatchGradientDescent, StochasticGradientDescent, MiniBatchGradientDescent
+from scratchml.linear_model.gradient_descent import BatchGradientDescent, StochasticGradientDescent, MiniBatchGradientDescent
 
 
 @pytest.fixture

@@ -5,7 +5,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import LogisticRegression
 
-from linear_model.logistic_regression import SoftmaxRegressionSGD, softmax
+from scratchml.linear_model.logistic_regression import SoftmaxRegressionSGD, softmax
 
 
 @pytest.fixture
