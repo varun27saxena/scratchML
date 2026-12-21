@@ -6,6 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "scratchml"
 version = "0.1.0"
 description = "A from-scratch machine learning library in pure NumPy, mirroring the scikit-learn API."
+readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "varun27saxena", email = "varun.saxena.dev27@gmail.com" }]

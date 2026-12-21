@@ -13,7 +13,14 @@ def softmax(z):
      
 
 class Perceptron:
-    
+    """Binary linear classifier trained one sample at a time.
+
+    Updates the weights by ``(y_true - y_pred) * x`` on each step. The bias is
+    folded in via a prepended column of 1s. ``func`` is the activation applied
+    to the linear score. Needs scaled features or it can diverge.
+    """
+
+
     def __init__(self,epochs:float,learning_rate:float,func = sigmoid):
         self.epochs = epochs
         self.learning_rate = learning_rate
@@ -38,7 +45,15 @@ class Perceptron:
         return (X_test @ self.coef_ >= 0).astype(int)   
                 
 class LogisticRegressionSGD:
-    
+    """Binary logistic regression trained by stochastic gradient descent.
+
+    Passes the linear score through the sigmoid to get a probability, then
+    updates toward the true label by ``(y_true - p) * x``. Expects 0/1 labels;
+    ``predict`` thresholds at 0.5 and ``predict_proba`` returns the probability.
+    Needs scaled features and a small ``learning_rate`` or it diverges.
+    """
+
+
     def __init__(self,epochs,learning_rate):
         self.epochs = epochs
         self.learning_rate = learning_rate
@@ -71,7 +86,15 @@ class LogisticRegressionSGD:
         return sigmoid(X_test @ self.coef_)                          
     
 class SoftmaxRegressionSGD:
-    
+    """Multi-class logistic (softmax) regression via stochastic gradient descent.
+
+    Keeps one weight row per class, turns the scores into a probability
+    distribution with ``softmax``, and uses the clean cross-entropy gradient
+    ``(predicted - one_hot(true))`` outer-producted with the input. Expects
+    integer class labels ``0..K-1``. Needs scaled features or it diverges.
+    """
+
+
     def __init__(self,epochs,learning_rate):
         self.epochs = epochs
         self.learning_rate = learning_rate

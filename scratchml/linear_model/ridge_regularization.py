@@ -1,7 +1,15 @@
 import numpy as np
 
 class RidgeOLS:
-    
+    """Ridge regression (L2-regularized) solved in closed form.
+
+    Minimizes ``sum((y - Xw)**2) + alpha * ||w||**2`` via the regularized
+    normal equation ``w = (X.T X + alpha*I)^-1 X.T y``. The bias term is not
+    penalized (the identity has a 0 in its top-left slot). Larger ``alpha``
+    shrinks the coefficients toward zero. No scaling needed (closed form).
+    """
+
+
     def __init__(self,alpha):
         self.coef_ = None
         self.intercept_ = None
@@ -24,7 +32,14 @@ class RidgeOLS:
         return X_test @ self.coef_ + self.intercept_
     
 class RidgeSGD:
-    
+    """Ridge regression (L2-regularized) trained by stochastic gradient descent.
+
+    Same objective as :class:`RidgeOLS`, but solved iteratively: each step adds
+    ``2*alpha*w`` to the plain least-squares gradient. Needs scaled features and
+    a small ``learning_rate`` or the weights diverge to ``nan``.
+    """
+
+
     def __init__(self,epochs:float = 100,alpha:float = 1,learning_rate:float = 0.01):
         self.epochs = epochs
         self.alpha = alpha

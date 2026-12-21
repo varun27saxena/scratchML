@@ -1,7 +1,14 @@
 import numpy as np
 
 class BatchGradientDescent:
-    
+    """Linear regression via batch gradient descent (all samples per step).
+
+    Minimizes mean squared error. Most stable of the three GD variants, but
+    every step touches the whole dataset. Needs scaled features and a small
+    ``learning_rate`` or the weights diverge to ``nan``.
+    """
+
+
     def __init__(self,epochs : int = 1000,learning_rate : float = 0.01):
         self.coef_ = None
         self.intercept_ = None
@@ -29,7 +36,14 @@ class BatchGradientDescent:
         return np.dot(X_test,self.coef_) + self.intercept_  
     
 class StochasticGradientDescent:
-    
+    """Linear regression via stochastic gradient descent (one sample per step).
+
+    Updates from a single random sample at a time: fast and able to escape
+    shallow spots, but the path is noisy. Needs scaled features and a small
+    ``learning_rate`` or the weights diverge to ``nan``.
+    """
+
+
     def __init__(self,epochs : int = 1000,learning_rate:float = 0.01):
             self.coef_ = None
             self.intercept_ = None
@@ -59,7 +73,14 @@ class StochasticGradientDescent:
         
 
 class MiniBatchGradientDescent:
-   
+    """Linear regression via mini-batch gradient descent (a batch per step).
+
+    Each step uses ``batch_size`` samples - a middle ground between batch
+    (stable) and stochastic (fast). Needs scaled features and a small
+    ``learning_rate`` or the weights diverge to ``nan``.
+    """
+
+
     def __init__(self,epochs : int = 1000,learning_rate:float = 0.01,batch_size: int = 10):
         self.coef_ = None
         self.intercept_ = None
